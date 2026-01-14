@@ -1,18 +1,22 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../../src/apps/toolshop/ui/pages/homePage';
-import { ProductsPage } from '../../../src/apps/toolshop/ui/pages/productsPage';
+import { ProductsSearchPage } from '../../../src/apps/toolshop/ui/pages/productsPage';
+import { ProductsDetailsPage } from '../../../src/apps/toolshop/ui/pages/productsDetailsPage';
+
 
 test.describe('UI (sample) - Toolshop demo', () => {
   test('search for a product and open first result', async ({ page }) => {
     const home = new HomePage(page);
+    const searchFor = 'hammer';
     await home.open();
 
-    await home.searchFor('hammer');
+    await home.searchFor(searchFor);
 
-    const products = new ProductsPage(page);
-    await products.expectSomeResults();
+    const products = new ProductsSearchPage(page);
     await products.openFirstResult();
 
-    await expect(page).toHaveURL(/product|#/i);
+    const productDetails = new ProductsDetailsPage(page);
+    await productDetails.expectResultDetails();
+
   });
 });

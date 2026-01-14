@@ -17,6 +17,8 @@ export class HomePage extends BasePage {
   async searchFor(term: string): Promise<void> {
     await this.L.searchInput.fill(term);
     await this.L.searchButton.click();
+    await expect(this.L.searchRresultContainer).toBeVisible();
+
   }
 
   async goToLogin(): Promise<void> {

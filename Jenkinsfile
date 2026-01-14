@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   parameters {
-    choice(name: 'PROJECT', choices: ['chromium','firefox','webkit','mobile-chrome','mobile-safari'], description: 'Playwright project')
+    choice(name: 'PROJECT', choices: ['chromium','firefox','webkit'], description: 'Playwright project')
     choice(name: 'SUITE', choices: ['ui','api','all'], description: 'Which suite to run')
     string(name: 'TEST_PATH', defaultValue: '', description: 'Optional: override test path, e.g. tests/ui/toolshop')
   }

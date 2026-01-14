@@ -1,6 +1,6 @@
 import { expect, Page } from '@playwright/test';
 import { BasePage } from '../../../../ui/pages/basePage';
-import { productsLocators } from '../locators/products.locators';
+import { productsAfterSearchLocators, productsLocators } from '../locators/products.locators';
 
 export class ProductsPage extends BasePage {
   private readonly L;
@@ -9,11 +9,22 @@ export class ProductsPage extends BasePage {
     this.L = productsLocators(page);
   }
 
-  async expectSomeResults(): Promise<void> {
-    await expect(this.L.anyProductCard).toBeVisible();
+}
+
+export class ProductsSearchPage extends BasePage {
+  private readonly L;
+  constructor(page: Page) {
+    super(page);
+    this.L = productsAfterSearchLocators(page);
   }
 
   async openFirstResult(): Promise<void> {
+    await expect(this.L.searchCompletedContainer).toBeVisible();
+    await expect(this.L.searchTermLabel).toBeVisible();
     await this.L.firstResultLink.click();
+
+  } 
+  async expectSomeResults(searchTerm: string): Promise<void> {
+    expect(await this.L.searchTermLabel.textContent()).toContain(searchTerm);
   }
 }
