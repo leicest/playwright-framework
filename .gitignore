@@ -4,8 +4,27 @@ playwright-report/
 test-results/
 .vs
 
+# Environment variables (contain credentials)
+.env
+.env.local
+.env.*.local
+
 # Playwright
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Authentication & Session Storage
+storage/
+*.auth.json
+test-results/storage/
+.last-run.json
+
+# IDE & OS
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/

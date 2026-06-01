@@ -23,11 +23,26 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless: true
+    headless: false
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+    {
+      name: 'toolshop-chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'https://practicesoftwaretesting.com'
+      },
+      testDir: './tests/ui/toolshop'
+    },
+    {
+      name: 'bondaracademy-chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'https://playground.bondaracademy.com'
+      },
+      testDir: './tests/ui/bondaracademy'
+    },
+    // { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    // { name: 'webkit', use: { ...devices['Desktop Safari'] } }
   ]
 });

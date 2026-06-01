@@ -13,7 +13,7 @@ export type ProductDetailsLocators = {
 export const productDetailsLocators = (page: Page): ProductDetailsLocators => ({
 
     firstResultLink: page.getByRole('link').first(),
-    productNameLabel: page.locator('//h1[@data-test="product-name"]'),
+    productNameLabel: page.getByRole('heading', { level: 1 }),
     productImage: page.locator('.card-img-wrapper').first().locator('img').first(),
     increaseQuantityButton: page.locator('[data-test="increase-quantity"]'),
     decreaseQuantityButton: page.locator('[data-test="decrease-quantity"]'),
